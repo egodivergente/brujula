@@ -16,7 +16,7 @@ Es una **pieza de demostración**: un concepto de producto de salud digital llev
     <td align="center"><img src="docs/capturas/escenario-01-welcome.webp" width="200" alt="Bienvenida"><br><sub>Bienvenida</sub></td>
     <td align="center"><img src="docs/capturas/escenario-03-tour-2.webp" width="200" alt="Recorrido, escena 2: la decisión del motor y su regla"><br><sub>Recorrido: la decisión y su regla</sub></td>
     <td align="center"><img src="docs/capturas/escenario-07-tour-6.webp" width="200" alt="Recorrido, escena 6: si el impulso no afloja, primero una persona"><br><sub>Recorrido: si no afloja</sub></td>
-    <td align="center"><img src="docs/capturas/escenario-09-tour-8.webp" width="200" alt="Recorrido, escena 8: lo que llega a la consulta"><br><sub>Recorrido: lo que llega a la consulta</sub></td>
+    <td align="center"><img src="docs/capturas/escenario-09-tour-8.webp" width="200" alt="Recorrido, escena 8: lo que llega a la consulta"><br><sub>Recorrido: en la consulta</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="docs/capturas/claro-01-home.webp" width="200" alt="Inicio"><br><sub>Inicio</sub></td>
