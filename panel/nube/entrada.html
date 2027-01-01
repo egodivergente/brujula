@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>BRÚJULA · Entrar</title>
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <script src="/tema.js"></script>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body class="entrada">
+  <div class="fondo" role="group" aria-label="Fondo">
+    <button type="button" value="claro">Claro</button>
+    <button type="button" value="oscuro">Oscuro</button>
+  </div>
+  <main>
+    <p class="marca"><img src="/icono.svg" alt="" width="28" height="28">BRÚJULA</p>
+    <form method="post" action="/entrar">
+      <input type="text" name="usuario" value="consulta" autocomplete="username" hidden>
+      <label for="clave">Clave</label>
+      <input id="clave" name="clave" type="password" autocomplete="current-password" required autofocus>
+      <p id="no" class="error">La clave no es correcta.</p>
+      <p id="espera" class="error">Demasiados intentos. Vuelve a probar en diez minutos.</p>
+      <button class="boton lleno">Entrar</button>
+    </form>
+  </main>
+  <footer>Pacientes inventados. Demostración, no es un producto sanitario.</footer>
+</body>
+</html>

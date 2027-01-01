@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permisos opcionales y revocables desde Configuración (Privacidad desde el diseño) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Bloqueo opcional al entrar. Lo resuelve el sistema: la app solo recibe un sí o un no. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Para volver a programar los avisos locales tras reiniciar el teléfono. No da acceso a datos. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
+    <application
+        android:name=".BrujulaApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Brujula">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Avisos programados (reevaluación a 20 min y franjas sensibles) y «Ahora no» del aviso. -->
+        <receiver
+            android:name=".core.jitai.schedule.JitaiAlarmReceiver"
+            android:exported="false" />
+
+        <!-- Recibe qué app se eligió al compartir el resumen, para contar el siguiente desde ahí. -->
+        <receiver
+            android:name=".core.data.SummarySharedReceiver"
+            android:exported="false" />
+
+        <!-- Deja leer el archivo del resumen a la app elegida al compartirlo, y a ninguna otra. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.resumen"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/resumen_paths" />
+        </provider>
+
+        <!-- Las alarmas se pierden al reiniciar o actualizar, y se descuadran si cambia la hora. -->
+        <receiver
+            android:name=".core.jitai.schedule.JitaiRescheduleReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

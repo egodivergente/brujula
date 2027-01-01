@@ -1,0 +1,27 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/*/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+.env
+.env.*
+/apk-remoto/
+/capturas/
+*.p12
+*.pem
+keystore.properties
+
+# Python
+__pycache__/
+*.pyc

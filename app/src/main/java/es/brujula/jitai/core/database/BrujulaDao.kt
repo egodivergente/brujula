@@ -1,0 +1,107 @@
+package es.brujula.jitai.core.database
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface BrujulaDao {
+    @Query("SELECT * FROM ema_checkins ORDER BY timestampMillis DESC")
+    fun observeCheckIns(): Flow<List<EmaCheckInEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCheckIn(entity: EmaCheckInEntity): Long
+
+    @Query("SELECT COUNT(*) FROM ema_checkins")
+    suspend fun countCheckIns(): Int
+
+    @Query("SELECT * FROM personal_zones ORDER BY id ASC")
+    fun observeZones(): Flow<List<PersonalZoneEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertZone(entity: PersonalZoneEntity): Long
+
+    @Query("DELETE FROM personal_zones WHERE id = :zoneId")
+    suspend fun deleteZone(zoneId: Long)
+
+    @Query("SELECT * FROM day_plan_items ORDER BY id ASC")
+    fun observeDayPlan(): Flow<List<DayPlanItemEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertDayPlanItem(entity: DayPlanItemEntity): Long
+
+    @Update
+    suspend fun updateDayPlanItem(entity: DayPlanItemEntity)
+
+    @Query("DELETE FROM day_plan_items WHERE id = :itemId")
+    suspend fun deleteDayPlanItem(itemId: Long)
+
+    @Query("SELECT * FROM day_plan_items WHERE id = :itemId")
+    suspend fun getDayPlanItem(itemId: Long): DayPlanItemEntity?
+
+    /** «Mi día» es un plan diario: al cambiar de fecha nada está hecho todavía. */
+    @Query("UPDATE day_plan_items SET completed = 0 WHERE completed = 1")
+    suspend fun resetDayPlanCompletion()
+
+    @Query("SELECT * FROM coping_sessions ORDER BY timestampMillis DESC")
+    fun observeCopingSessions(): Flow<List<CopingSessionLogEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCopingSession(entity: CopingSessionLogEntity): Long
+
+    @Query("SELECT * FROM milestone_reflections ORDER BY checkpointWeek ASC, timestampMillis DESC")
+    fun observeMilestoneReflections(): Flow<List<MilestoneReflectionEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertMilestoneReflection(entity: MilestoneReflectionEntity): Long
+
+    @Query("SELECT * FROM jitai_decisions ORDER BY timestampMillis DESC LIMIT 40")
+    fun observeJitaiDecisions(): Flow<List<JitaiDecisionEntity>>
+
+    /** Todos los avisos que han llegado a sonar: de aquí sale cuántos ayudaron y cuántos no. */
+    @Query("SELECT * FROM jitai_decisions WHERE wasNotified = 1 ORDER BY timestampMillis DESC")
+    fun observeNotifiedDecisions(): Flow<List<JitaiDecisionEntity>>
+
+    @Query("UPDATE jitai_decisions SET noticeRating = :rating WHERE id = :decisionId")
+    suspend fun updateNoticeRating(decisionId: Long, rating: String?)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertJitaiDecision(entity: JitaiDecisionEntity): Long
+
+    @Query("UPDATE jitai_decisions SET userResponse = :response WHERE id = :decisionId")
+    suspend fun updateDecisionResponse(decisionId: Long, response: String)
+
+    @Query(
+        "UPDATE jitai_decisions SET userResponse = :response " +
+            "WHERE actionKind = :actionKind AND userResponse = 'PENDIENTE'"
+    )
+    suspend fun resolvePendingDecisionsOfKind(actionKind: String, response: String)
+
+    /** La última sugerencia que salió como aviso y sigue sin respuesta. */
+    @Query(
+        "SELECT * FROM jitai_decisions WHERE userResponse = 'PENDIENTE' AND wasNotified = 1 " +
+            "ORDER BY timestampMillis DESC LIMIT 1"
+    )
+    suspend fun latestNotifiedPendingDecision(): JitaiDecisionEntity?
+
+    @Query("DELETE FROM ema_checkins")
+    suspend fun clearCheckIns()
+
+    @Query("DELETE FROM personal_zones")
+    suspend fun clearZones()
+
+    @Query("DELETE FROM day_plan_items")
+    suspend fun clearDayPlan()
+
+    @Query("DELETE FROM coping_sessions")
+    suspend fun clearCopingSessions()
+
+    @Query("DELETE FROM milestone_reflections")
+    suspend fun clearMilestones()
+
+    @Query("DELETE FROM jitai_decisions")
+    suspend fun clearDecisions()
+}
